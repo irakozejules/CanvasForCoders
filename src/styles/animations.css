@@ -1,0 +1,176 @@
+/* ==========================================================================
+   MOTION
+   ========================================================================== */
+
+/* Scroll reveal (components/Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 1s var(--ease-out) var(--reveal-delay, 0s),
+    transform 1.2s var(--ease-out) var(--reveal-delay, 0s);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 90, 54, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 54, 0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- Project preview micro-animations (play on hover) ---- */
+.pv-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.project__hit:hover .pv-bar {
+  animation: bar 1.6s var(--ease-in-out) infinite alternate;
+  animation-delay: calc(var(--i) * -0.09s);
+}
+@keyframes bar {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1.25);
+  }
+}
+
+.pv-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.8s var(--ease-out);
+}
+.project__hit:hover .pv-node {
+  animation: node 2.4s var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i) * 0.15s);
+}
+@keyframes node {
+  50% {
+    transform: rotate(45deg) scale(1.4);
+  }
+}
+.pv-edge {
+  stroke-dasharray: 4 6;
+}
+.project__hit:hover .pv-edge {
+  animation: dash 1.2s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.pv-line {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 0;
+}
+.project__hit:hover .pv-line {
+  animation: draw 2.4s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 0.05s);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 900;
+  }
+}
+
+.pv-row {
+  transition: transform 1.4s var(--ease-in-out);
+  transition-delay: calc(var(--i) * 0.06s);
+}
+.project__hit:hover .pv-row {
+  transform: translateY(40px);
+}
+.pv-thread {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+}
+.project__hit:hover .pv-thread {
+  animation: draw-thread 2.2s var(--ease-out) both;
+}
+@keyframes draw-thread {
+  from {
+    stroke-dashoffset: 260;
+  }
+}
+.pv-page {
+  animation: drift 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.1s);
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.pv-float {
+  animation: bob 6s ease-in-out infinite;
+}
+.pv-float--late {
+  animation-delay: -3s;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.pv-accent {
+  animation: blink 3s ease-in-out infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---- Reduced motion: keep layout, remove movement ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee__track {
+    animation: none;
+  }
+  .hero__inner {
+    transform: none;
+  }
+  .hero__line-inner {
+    transform: none;
+  }
+  .hero__fade {
+    opacity: 1;
+  }
+}
